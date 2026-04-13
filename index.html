@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Mauricio Moreira 💖</title>
+<style>
+    body {
+        margin: 0;
+        overflow: hidden;
+        background: pink;
+        font-family: Arial, sans-serif;
+    }
+
+    /* Texto que rebota */
+    #texto {
+        position: absolute;
+        font-size: 40px;
+        font-weight: bold;
+        color: white;
+        text-shadow: 2px 2px 5px #ff1493;
+    }
+
+    /* Corazones */
+    .corazon {
+        position: absolute;
+        color: red;
+        font-size: 20px;
+        animation: flotar 5s linear infinite;
+    }
+
+    @keyframes flotar {
+        0% {
+            transform: translateY(100vh);
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(-10vh);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div id="texto">Marcelo Moreira 💖</div>
+
+<script>
+    const texto = document.getElementById("texto");
+
+    let x = window.innerWidth / 2;
+    let y = window.innerHeight / 2;
+    let dx = 3;
+    let dy = 3;
+
+    function animar() {
+        const ancho = texto.offsetWidth;
+        const alto = texto.offsetHeight;
+
+        x += dx;
+        y += dy;
+
+        if (x + ancho >= window.innerWidth || x <= 0) {
+            dx *= -1;
+        }
+
+        if (y + alto >= window.innerHeight || y <= 0) {
+            dy *= -1;
+        }
+
+        texto.style.left = x + "px";
+        texto.style.top = y + "px";
+
+        requestAnimationFrame(animar);
+    }
+
+    animar();
+
+    // Crear corazones flotando
+    function crearCorazon() {
+        const corazon = document.createElement("div");
+        corazon.classList.add("corazon");
+        corazon.innerText = "💖";
+
+        corazon.style.left = Math.random() * window.innerWidth + "px";
+        corazon.style.fontSize = (10 + Math.random() * 30) + "px";
+
+        document.body.appendChild(corazon);
+
+        setTimeout(() => {
+            corazon.remove();
+        }, 5000);
+    }
+
+    setInterval(crearCorazon, 300);
+</script>
+
+</body>
+</html>
